@@ -1,22 +1,23 @@
 <!DOCTYPE html>
 <html>
 <head>
-	<title>Timetable Sem 5 CMI</title>
+	<meta charset="UTF-8">
+	<title>Timetable CMI</title>
 	<style>
 		body {
 			/* Adds space at the top and bottom of the entire page */
 			padding-top: 20px;
 			padding-bottom: 20px;
-			
+
 			/* Optional: adds space on the left and right sides */
 			padding-left: 20px;
-			padding-right: 20px;	
-			
+			padding-right: 20px;
+
 			/* Scales the entire page */
 			transform: scale(1.4);
 			transform-origin: top left;
 			/* Prevents potential clipping on the right edge */
-			width: 68.4%; 
+			width: 68.4%;
 		}
 
 		/* Button styling */
@@ -58,34 +59,8 @@
 </head>
 <body style="background: lime">
 	<div id="prog_BP2" style="display: block; background: lime; width: 46em; padding: 10px; font-family: monospace;">
-		<pre style="text-align:center; margin-top: 0;">
-<b>Timetable for August--November 2026</b>
-<b>B.Sc. Mathematics &amp; Physics III year</b>
-
-<b>==============================================================================</b>
-<b> BP3 |09:10-10:25|10:30-11:45|11:50-13:05|14:00-15:15|15:30-16:45|17:00-18:15|</b>
-<b>=====+===========+===========+===========+===========+===========+===========+</b>
-<span id="row-1" class="day-row"> <b>Mon</b> <span class="cell" data-slots="7">|</span><span class="cell" data-slots="0">           </span><span class="cell" data-slots="9">|</span><span class="cell" data-slots="1,2,10" data-track="false">     Physics Seminar   </span><span class="cell" data-slots="6">|</span><span class="cell" data-slots="3" data-track="false">  QM1 TUT  </span><span class="cell" data-slots="11">|</span><span class="cell" data-slots="4">           </span><span class="cell" data-slots="12">|</span><span class="cell" data-slots="5">   ISTP    </span><span class="cell" data-slots="8">|</span></span>
-<span id="row-2" class="day-row"> <b>Tue</b> <span class="cell" data-slots="7">|</span><span class="cell" data-slots="0">           </span><span class="cell" data-slots="9">|</span><span class="cell" data-slots="1">           </span><span class="cell" data-slots="10">|</span><span class="cell" data-slots="2">   STMC    </span><span class="cell" data-slots="6">|</span><span class="cell" data-slots="3">           </span><span class="cell" data-slots="11">|</span><span class="cell" data-slots="4">           </span><span class="cell" data-slots="12">|</span><span class="cell" data-slots="5">           </span><span class="cell" data-slots="8">|</span></span>
-<span id="row-3" class="day-row"> <b>Wed</b> <span class="cell" data-slots="7">|</span><span class="cell" data-slots="0">           </span><span class="cell" data-slots="9">|</span><span class="cell" data-slots="1">   QMEC    </span><span class="cell" data-slots="10">|</span><span class="cell" data-slots="2">           </span><span class="cell" data-slots="6">|</span><span class="cell" data-slots="3">   CPPH    </span><span class="cell" data-slots="11">|</span><span class="cell" data-slots="4">   ISTP    </span><span class="cell" data-slots="12">|</span><span class="cell" data-slots="5">   GER     </span><span class="cell" data-slots="8">|</span></span>
-<span id="row-4" class="day-row"> <b>Thu</b> <span class="cell" data-slots="7">|</span><span class="cell" data-slots="0">           </span><span class="cell" data-slots="9">|</span><span class="cell" data-slots="1">           </span><span class="cell" data-slots="10">|</span><span class="cell" data-slots="2">   STMC    </span><span class="cell" data-slots="6">|</span><span class="cell" data-slots="3" data-track="false">  QMEC(ex) </span><span class="cell" data-slots="11">|</span><span class="cell" data-slots="4">           </span><span class="cell" data-slots="12">|</span><span class="cell" data-slots="5">           </span><span class="cell" data-slots="8">|</span></span>
-<span id="row-5" class="day-row"> <b>Fri</b> <span class="cell" data-slots="7">|</span><span class="cell" data-slots="0">           </span><span class="cell" data-slots="9">|</span><span class="cell" data-slots="1">   QMEC    </span><span class="cell" data-slots="10">|</span><span class="cell" data-slots="2">   CPPH    </span><span class="cell" data-slots="6">|</span><span class="cell" data-slots="3" data-track="false">   QIQG    </span><span class="cell" data-slots="11">|</span><span class="cell" data-slots="4">           </span><span class="cell" data-slots="12">|</span><span class="cell" data-slots="5">   GER     </span><span class="cell" data-slots="8">|</span></span>
-<b>==============================================================================</b>
-		</pre>
-	
-		<pre>
-QMEC: Quantum Mechanics                         Ghanashyam Date         LH3
-ISTP: Intro to Symplectic Techniques in Physics  Alok Laddha            LHX
-STMC: Statistical Mechanics                     Ronak Soni              LH5
-CPPH: Computational Physics           Ajit Mehta/Prashant Kocherlakota  LH2
-		</pre>
-		<pre>
-GER:  German 1                                  Pavithra Ravishankar    LH5
-		</pre>
-		<pre>
-	<u><b>Not Courses</b></u>
-QIQG: Quantum Information and Quantum Gravity                           LH4
-		</pre>
+		<pre id="timetableGrid" style="text-align:center; margin-top: 0;"></pre>
+		<div id="legendContainer"></div>
 
 		<!-- Toggle Button at the bottom with vertical spacing -->
 		<button id="toggleBtn" class="toggle-btn" onclick="toggleHighlight()">Tracking: ON</button>
@@ -95,7 +70,7 @@ QIQG: Quantum Information and Quantum Gravity                           LH4
 	<script>
 		let isTrackingEnabled = true;
 
-		// Slot definitions converted into minutes from midnight
+		// Fixed slot definitions converted into minutes from midnight
 		const slots = [
 			{ id: 7,  start: 0,             end: 9 * 60 + 10 },  // 00:00 - 09:10 (Morning)
 			{ id: 0,  start: 9 * 60 + 10,   end: 10 * 60 + 25 }, // 09:10 - 10:25
@@ -113,6 +88,141 @@ QIQG: Quantum Information and Quantum Gravity                           LH4
 		];
 
 		const breakSlotIds = [6, 7, 8, 9, 10, 11, 12];
+		const slotHeaders = ['09:10-10:25', '10:30-11:45', '11:50-13:05', '14:00-15:15', '15:30-16:45', '17:00-18:15'];
+		const borderAfterSlot = [9, 10, 6, 11, 12, 8];
+		const dayOrder = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+
+		function escapeHtml(str) {
+			return String(str ?? '')
+				.replace(/&/g, '&amp;')
+				.replace(/</g, '&lt;')
+				.replace(/>/g, '&gt;');
+		}
+
+		function centerText(text, width) {
+			const str = String(text ?? '');
+			if (str.length >= width) return str.slice(0, width);
+			const pad = width - str.length;
+			const left = Math.floor(pad / 2);
+			return ' '.repeat(left) + str + ' '.repeat(pad - left);
+		}
+
+		function renderTimetable(data) {
+			if (data.pageTitle) document.title = data.pageTitle;
+			const bg = data.background || 'lime';
+			document.body.style.background = bg;
+			const container = document.getElementById('prog_BP2');
+			container.style.background = bg;
+
+			// Auto-expand column width only if a cell label exceeds 11 chars per slot
+			let colWidth = 11;
+			dayOrder.forEach(day => {
+				(data.days?.[day] || []).forEach(e => {
+					const text = String(e.text || '').trim();
+					const span = Math.max(1, Math.min(Number(e.span) || 1, 6 - e.slot));
+					const needed = Math.ceil((text.length - (span - 1)) / span);
+					if (needed > colWidth) colWidth = needed;
+				});
+			});
+
+			const dayColWidth = Math.max(5, String(data.cornerLabel || 'BP3').length + 2);
+			const totalWidth = dayColWidth + 1 + 6 * (colWidth + 1);
+			container.style.width = totalWidth <= 78 ? '46em' : `${Math.ceil(totalWidth * 0.62)}em`;
+
+			const rule = '='.repeat(totalWidth);
+			const sep = '='.repeat(dayColWidth) + '+' + slotHeaders.map(() => '='.repeat(colWidth) + '+').join('');
+			const headerRow = centerText(data.cornerLabel || 'BP3', dayColWidth) + '|' +
+				slotHeaders.map(h => centerText(h, colWidth)).join('|') + '|';
+
+			const lines = [
+				`<b>${escapeHtml(data.headerLine1 || '')}</b>`,
+				`<b>${escapeHtml(data.headerLine2 || '')}</b>`,
+				'',
+				`<b>${rule}</b>`,
+				`<b>${escapeHtml(headerRow)}</b>`,
+				`<b>${sep}</b>`
+			];
+
+			dayOrder.forEach((dayName, idx) => {
+				const rowNum = idx + 1;
+				const paddedDay = centerText(dayName, dayColWidth);
+				const leftSp = paddedDay.indexOf(dayName);
+				const rightSp = dayColWidth - leftSp - dayName.length;
+				const dayPrefix = ' '.repeat(leftSp) + `<b>${dayName}</b>` + ' '.repeat(rightSp);
+
+				const entryMap = new Map();
+				(data.days?.[dayName] || []).forEach(e => {
+					if (e.slot >= 0 && e.slot < 6) entryMap.set(Number(e.slot), e);
+				});
+
+				let rowHtml = `<span id="row-${rowNum}" class="day-row">${dayPrefix}<span class="cell" data-slots="7">|</span>`;
+				let i = 0;
+				while (i < 6) {
+					const e = entryMap.get(i);
+					const span = e ? Math.max(1, Math.min(Number(e.span) || 1, 6 - i)) : 1;
+					const cellWidth = span * colWidth + (span - 1);
+					const text = e ? String(e.text || '').trim() : '';
+
+					const covered = [];
+					for (let s = i; s < i + span; s++) {
+						covered.push(s);
+						if (s < i + span - 1) covered.push(borderAfterSlot[s]);
+					}
+
+					const trackAttr = (e && e.track === false) ? ' data-track="false"' : '';
+					rowHtml += `<span class="cell" data-slots="${covered.join(',')}"${trackAttr}>${escapeHtml(centerText(text, cellWidth))}</span>`;
+					rowHtml += `<span class="cell" data-slots="${borderAfterSlot[i + span - 1]}">|</span>`;
+					i += span;
+				}
+				rowHtml += `</span>`;
+				lines.push(rowHtml);
+			});
+
+			lines.push(`<b>${rule}</b>`);
+			document.getElementById('timetableGrid').innerHTML = lines.join('\n') + '\n';
+
+			// Render aligned legend sections
+			const sections = data.legend || [];
+			const allItems = sections.flatMap(s => s.items || []);
+			const maxCode = allItems.reduce((m, it) => Math.max(m, String(it.code || '').trim().length), 0);
+			const maxRoom = allItems.reduce((m, it) => Math.max(m, String(it.room || '').trim().length), 0);
+			const codeColWidth = maxCode > 0 ? maxCode + 2 : 0;
+			const lineWidth = Math.max(75, totalWidth - 3);
+			const defaultInstCol = Math.min(48, Math.floor(lineWidth * 0.64));
+
+			document.getElementById('legendContainer').innerHTML = sections.map(sec => {
+				const out = [];
+				if (sec.title && sec.title.trim()) {
+					out.push(`\t<u><b>${escapeHtml(sec.title.trim())}</b></u>`);
+				}
+				(sec.items || []).forEach(it => {
+					const code = String(it.code || '').trim();
+					const name = String(it.name || '').trim();
+					const inst = String(it.instructor || '').trim();
+					const room = String(it.room || '').trim();
+
+					const left = (code ? (code + ':').padEnd(codeColWidth, ' ') : ' '.repeat(codeColWidth)) + name;
+					const roomPart = room ? room.padStart(maxRoom, ' ') : '';
+					const roomStart = room ? (lineWidth - roomPart.length) : lineWidth;
+
+					let line = left;
+					if (inst) {
+						let instStart = defaultInstCol;
+						const maxInst = room ? (roomStart - 2 - inst.length) : (lineWidth - inst.length);
+						if (instStart > maxInst) instStart = maxInst;
+						if (instStart < left.length + 2) instStart = left.length + 2;
+						line = left + ' '.repeat(Math.max(2, instStart - left.length)) + inst;
+						if (room) line += ' '.repeat(Math.max(2, roomStart - line.length)) + roomPart;
+					} else if (room) {
+						line = left + ' '.repeat(Math.max(2, roomStart - left.length)) + roomPart;
+					}
+					out.push(escapeHtml(line));
+				});
+				return `<pre>\n${out.join('\n')}\n</pre>`;
+			}).join('');
+
+			updateTimetableHighlight();
+		}
 
 		function clearHighlights() {
 			document.querySelectorAll('.highlight-row').forEach(el => el.classList.remove('highlight-row'));
@@ -228,8 +338,19 @@ QIQG: Quantum Information and Quantum Gravity                           LH4
 			updateTimetableHighlight();
 		}
 
-		updateTimetableHighlight();
-		setInterval(updateTimetableHighlight, 30000);
+		fetch('timetable_data.json', { cache: 'no-cache' })
+			.then(res => {
+				if (!res.ok) throw new Error(res.status);
+				return res.json();
+			})
+			.then(data => {
+				renderTimetable(data);
+				setInterval(updateTimetableHighlight, 30000);
+			})
+			.catch(() => {
+				document.getElementById('timetableGrid').textContent =
+					'Could not load timetable_data.json (open via server).';
+			});
 	</script>
 </body>
 </html>

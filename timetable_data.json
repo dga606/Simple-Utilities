@@ -1,0 +1,102 @@
+{
+  "pageTitle": "Timetable Sem 6 CMI",
+  "headerLine1": "Timetable for January--April 2027",
+  "headerLine2": "B.Sc. Mathematics & Physics III year",
+  "cornerLabel": "BP3",
+  "background": "lime",
+  "days": {
+    "Mon": [
+      {
+        "slot": 1,
+        "span": 2,
+        "text": "Physics Seminar",
+        "track": false
+      }
+    ],
+    "Tue": [
+      {
+        "slot": 1,
+        "span": 1,
+        "text": "MPHY",
+        "track": true
+      }
+    ],
+    "Wed": [
+      {
+        "slot": 1,
+        "span": 1,
+        "text": "QM3",
+        "track": true
+      }
+    ],
+    "Thu": [
+      {
+        "slot": 1,
+        "span": 1,
+        "text": "MPHY",
+        "track": true
+      }
+    ],
+    "Fri": [
+      {
+        "slot": 1,
+        "span": 1,
+        "text": "QM3",
+        "track": true
+      },
+      {
+        "slot": 3,
+        "span": 1,
+        "text": "QIQG",
+        "track": false
+      }
+    ]
+  },
+  "legend": [
+    {
+      "title": "",
+      "items": [
+        {
+          "code": "QM3",
+          "name": "Quantum Mechanics III",
+          "instructor": "Ghanashyam Date",
+          "room": "LH2"
+        },
+        {
+          "code": "MPHY",
+          "name": "Mathematical Physics",
+          "instructor": "Amitabh Virmani",
+          "room": "LH3"
+        },
+        {
+          "code": "GREL",
+          "name": "General Relativity",
+          "instructor": "Prashant Kocherlakota",
+          "room": "-"
+        }
+      ]
+    },
+    {
+      "title": "",
+      "items": [
+        {
+          "code": "GER2",
+          "name": "German II",
+          "instructor": "Pavithra Ravishankar",
+          "room": "-"
+        }
+      ]
+    },
+    {
+      "title": "Not Courses",
+      "items": [
+        {
+          "code": "QIQG",
+          "name": "Quantum Information and Quantum Gravity",
+          "instructor": "",
+          "room": "LH4"
+        }
+      ]
+    }
+  ]
+}
