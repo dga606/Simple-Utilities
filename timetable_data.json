@@ -27,6 +27,12 @@
         "span": 1,
         "text": "QM3",
         "track": true
+      },
+      {
+        "slot": 5,
+        "span": 1,
+        "text": "GER2",
+        "track": true
       }
     ],
     "Thu": [
@@ -49,6 +55,12 @@
         "span": 1,
         "text": "QIQG",
         "track": false
+      },
+      {
+        "slot": 5,
+        "span": 1,
+        "text": "GER2",
+        "track": true
       }
     ]
   },
@@ -83,7 +95,7 @@
           "code": "GER2",
           "name": "German II",
           "instructor": "Pavithra Ravishankar",
-          "room": "-"
+          "room": "LH5"
         }
       ]
     },
