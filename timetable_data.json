@@ -11,6 +11,12 @@
         "span": 2,
         "text": "Physics Seminar",
         "track": false
+      },
+      {
+        "slot": 4,
+        "span": 1,
+        "text": "GREL",
+        "track": true
       }
     ],
     "Tue": [
@@ -26,6 +32,12 @@
         "slot": 1,
         "span": 1,
         "text": "QM3",
+        "track": true
+      },
+      {
+        "slot": 2,
+        "span": 1,
+        "text": "GREL",
         "track": true
       },
       {
@@ -48,6 +60,12 @@
         "slot": 1,
         "span": 1,
         "text": "QM3",
+        "track": true
+      },
+      {
+        "slot": 2,
+        "span": 1,
+        "text": "GREL",
         "track": true
       },
       {
@@ -84,7 +102,7 @@
           "code": "GREL",
           "name": "General Relativity",
           "instructor": "Prashant Kocherlakota",
-          "room": "-"
+          "room": "LH4,2"
         }
       ]
     },
@@ -96,17 +114,6 @@
           "name": "German II",
           "instructor": "Pavithra Ravishankar",
           "room": "LH5"
-        }
-      ]
-    },
-    {
-      "title": "Not Courses",
-      "items": [
-        {
-          "code": "QIQG",
-          "name": "Quantum Information and Quantum Gravity",
-          "instructor": "",
-          "room": "LH4"
         }
       ]
     }
